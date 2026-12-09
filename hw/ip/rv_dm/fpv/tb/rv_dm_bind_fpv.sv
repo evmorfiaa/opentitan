@@ -21,7 +21,7 @@ bind rv_dm rv_dm_assert_fpv #(
   .*
 );
 
-// TL-UL protocol checks on the three bus ports . On a device port (regs, mem) the 
+// TL-UL protocol checks on the three bus ports . On a device port (regs, mem) the
 //incoming requests become assumptions and the responses becoem assertions.
 // On the host port (sba)the dbg_tl_d is not checked as it belongs to the DMI variant
 // and is tied off in Earl Grey.
@@ -35,7 +35,7 @@ bind rv_dm tlul_assert #(.EndpointType("Host")) tlul_assert_sba_i (
   .clk_i, .rst_ni, .h2d(sba_tl_h_o), .d2h(sba_tl_h_i)
 );
 
-// CSR checks that regtool generates from data/rv_dm.hjson. A read of LATE_DEBUG_ENABLE_REGWEN 
+// CSR checks that regtool generates from data/rv_dm.hjson. A read of LATE_DEBUG_ENABLE_REGWEN
 // or LATE_DEBUG_ENABLE must return its reset value or the last write
 // it accepted, and an unmapped address must get an error. Only regs_tl_d is bound.
 bind rv_dm rv_dm_regs_csr_assert_fpv csr_assert_regs_i (
