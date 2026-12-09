@@ -159,6 +159,7 @@ if {($env(DUT_TOP) == "pinmux_tb") || ($env(DUT_TOP) == "pinmux_chip_tb")} {
 
 } elseif {$env(DUT_TOP) == "rv_dm_tb"} {
   clock clk_i -both_edges
+  clock -rate -default clk_i
   reset -expr {!rst_ni !rst_lc_ni !dut.dmi_rst_n}
 
 } elseif {$env(DUT_TOP) == "spi_device"} {
