@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // The formal testbench sees every rv_dm port (.*) plus the internal DMI. Once the JTAG DTM
-// (dmi_jtag) is black-boxed, its outputs become free inputs: the request, its valid and the
+// (dmi_jtag) is black-boxed, its outputs become free inputs, the request, its valid and the
 // response ready before the TAP gate (*_raw), and the DMI reset. The testbench constrains those,
 // and observes the request and response at the Debug Module, after the gate.
 bind rv_dm rv_dm_assert_fpv #(
@@ -21,10 +21,10 @@ bind rv_dm rv_dm_assert_fpv #(
   .*
 );
 
-// TL-UL protocol checks on the three bus ports (V1: PRELIMINARY_ASSERTION_CHECKS_ADDED). On a
-// device port (regs, mem) the incoming requests become assumptions (*_M) and the responses
-// assertions (*_A); on the host port (sba) the other way round.
-// dbg_tl_d is not checked: it belongs to the DMI variant and is tied off in Earl Grey.
+// TL-UL protocol checks on the three bus ports . On a device port (regs, mem) the 
+//incoming requests become assumptions and the responses becoem assertions.
+// On the host port (sba)the dbg_tl_d is not checked as it belongs to the DMI variant
+// and is tied off in Earl Grey.
 bind rv_dm tlul_assert #(.EndpointType("Device")) tlul_assert_regs_i (
   .clk_i, .rst_ni, .h2d(regs_tl_d_i), .d2h(regs_tl_d_o)
 );
@@ -33,4 +33,11 @@ bind rv_dm tlul_assert #(.EndpointType("Device")) tlul_assert_mem_i (
 );
 bind rv_dm tlul_assert #(.EndpointType("Host")) tlul_assert_sba_i (
   .clk_i, .rst_ni, .h2d(sba_tl_h_o), .d2h(sba_tl_h_i)
+);
+
+// CSR checks that regtool generates from data/rv_dm.hjson. A read of LATE_DEBUG_ENABLE_REGWEN 
+// or LATE_DEBUG_ENABLE must return its reset value or the last write
+// it accepted, and an unmapped address must get an error. Only regs_tl_d is bound.
+bind rv_dm rv_dm_regs_csr_assert_fpv csr_assert_regs_i (
+  .clk_i, .rst_ni, .h2d(regs_tl_d_i), .d2h(regs_tl_d_o)
 );

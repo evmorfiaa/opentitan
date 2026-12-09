@@ -13,6 +13,8 @@
 
   dut: rv_dm_tb
   fusesoc_core: lowrisc:fpv:rv_dm_fpv
+  rel_path: "hw/ip/rv_dm/{sub_flow}/{tool}"
   defines: "FPV_ALERT_NO_SIGINT_ERR"
+  exp_fail_hjson: "{proj_root}/hw/ip/rv_dm/fpv/rv_dm_expected_failure.hjson"
   cov: true
 }

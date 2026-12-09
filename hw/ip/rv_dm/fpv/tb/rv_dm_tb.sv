@@ -2,10 +2,10 @@
 // Licensed under the Apache License, Version 2.0, see LICENSE for details.
 // SPDX-License-Identifier: Apache-2.0
 
-// FPV top for rv_dm in the Earl Grey configuration (as earlgrey_pd_main.sv instantiates it): JTAG
-// transport (UseDmiInterface = 0), CHERIoT support, one hart, no RACL. Every rv_dm port is a free
-// input or an observed output; the checks are bound in by rv_dm_bind_fpv.sv. clk_lc_i is the same
-// clock as clk_i in Earl Grey, so the top has one clock.
+// FPV top for rv_dm in the Earl Grey configuration. JTAG transport (UseDmiInterface = 0), CHERIoT
+// support, one hart, no RACL. Every rv_dm port is a free input or an observed output and the checks 
+// are bound in by rv_dm_bind_fpv.sv. clk_lc_i is the same clock as clk_i in Earl Grey, so the top 
+// has one clock.
 module rv_dm_tb
   import rv_dm_reg_pkg::*;
 (
